@@ -164,6 +164,106 @@ html, body {
   }
 }
 
+/* Sistema de Pulso y Marcadores Parpadeantes para Riesgo Eléctrico */
+.pulse-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.pulse-container {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+
+.pulse-dot.selected {
+  transform: scale(1.4);
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px #38bdf8;
+}
+
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: pulseRadial 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pulse-ring.delay {
+  animation-delay: 0.75s;
+}
+
+@keyframes pulseRadial {
+  0% {
+    width: 12px;
+    height: 12px;
+    opacity: 0.95;
+    border-width: 3px;
+  }
+  100% {
+    width: 44px;
+    height: 44px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Colores y cadencias según nivel de riesgo */
+.risk-critical .pulse-dot {
+  background: #ef4444;
+}
+.risk-critical .pulse-ring {
+  border-style: solid;
+  border-color: #ef4444;
+  animation-duration: 0.75s;
+}
+
+.risk-high .pulse-dot {
+  background: #f97316;
+}
+.risk-high .pulse-ring {
+  border-style: solid;
+  border-color: #f97316;
+  animation-duration: 1.3s;
+}
+
+.risk-moderate .pulse-dot {
+  background: #eab308;
+}
+.risk-moderate .pulse-ring {
+  border-style: solid;
+  border-color: #eab308;
+  animation-duration: 2.2s;
+}
+
+.risk-stable .pulse-dot {
+  background: #22c55e;
+}
+.risk-stable .pulse-ring {
+  display: none;
+}
+
 .animate-fade-in {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

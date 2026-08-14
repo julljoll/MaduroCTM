@@ -1,3 +1,24 @@
+/**
+ * ============================================================================
+ * CATÁLOGO GEOESPACIAL DE SECTORES Y CASERÍOS — MUNICIPIO JIMÉNEZ (LARA)
+ * ============================================================================
+ * @module quibor-sectors
+ * @description
+ * Define las coordenadas WGS84, radios de subestación, nombres y parroquias
+ * de las 43 localidades y caseríos rurales del Municipio Jiménez (Quíbor, Lara, Venezuela).
+ *
+ * PARROQUIAS INTEGRADAS (8):
+ * 1. Juan Bautista Rodríguez (Quíbor Casco Central y Caseríos)
+ * 2. Cuara (Eje Agrícola)
+ * 3. Diego de Lozada (Cubiro)
+ * 4. Tintorero (Aldea Artesanal)
+ * 5. Coronel Mariano Peraza (Guadalupe)
+ * 6. San Miguel (Eje Cafetalero Serrana)
+ * 7. José Bernardo Dorante (El Molino)
+ * 8. Paraíso de San José (Montaña Alta)
+ * ============================================================================
+ */
+
 import { SectorGeoJSON } from "../types";
 
 export const QUIBOR_CENTER: [number, number] = [9.9286, -69.6201]; // [lat, lng]
@@ -29,7 +50,7 @@ function createCirclePolygon(centerLat: number, centerLng: number, radiusMeters:
 
 /**
  * Catálogo Completo de Localidades, Parroquias y Caseríos Rurales del Municipio Jiménez (Quíbor, Lara)
- * Distribuidos con geocercas circulares georreferenciadas.
+ * Distribuidos con geocercas georreferenciadas WGS84.
  */
 export const QUIBOR_SECTORS: SectorGeoJSON[] = [
   // =========================================================================

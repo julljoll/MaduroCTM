@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 950" width="1400" height="950" style="background:#080d1a; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="50%" stop-color="#0b1329"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+
+    <!-- Card Gradients -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131d36"/>
+      <stop offset="100%" stop-color="#0e172a"/>
+    </linearGradient>
+    <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <!-- Accent Gradients -->
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+
+    <!-- Filters for Glow & Shadows -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glowAmber" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1400" height="950" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid Pattern -->
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <path d="M 0 150 L 1400 150 M 0 300 L 1400 300 M 0 450 L 1400 450 M 0 600 L 1400 600 M 0 750 L 1400 750" />
+    <path d="M 200 0 L 200 950 M 400 0 L 400 950 M 600 0 L 600 950 M 800 0 L 800 950 M 1000 0 L 1000 950 M 1200 0 L 1200 950" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- HEADER / TITLE -->
+  <!-- ========================================================================= -->
+  <g transform="translate(60, 45)">
+    <!-- Electric Icon Badge -->
+    <rect x="0" y="0" width="56" height="56" rx="16" fill="url(#amberGrad)" filter="url(#glowAmber)"/>
+    <path d="M 32 10 L 18 32 L 28 32 L 24 50 L 40 26 L 30 26 Z" fill="#070c18" />
+
+    <text x="72" y="28" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
+      PIPELINE DE ARQUITECTURA HÍBRIDA v2.0
+    </text>
+    <text x="72" y="50" font-size="13" font-weight="500" fill="#94a3b8">
+      PWA de Predicción Eléctrica Anticipada (3h) — Municipio Jiménez (Quíbor, Lara)
+    </text>
+
+    <!-- Version & Stack Badges -->
+    <g transform="translate(1000, 10)">
+      <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="1"/>
+      <text x="65" y="18" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">MOTOR HÍBRIDO 2-CAPAS</text>
+
+      <rect x="140" y="0" width="110" height="28" rx="14" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1"/>
+      <text x="195" y="18" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">NEXT.JS 15 + POSTGIS</text>
+    </g>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- PIPELINE TRACK / CONECTORES PRINCIPALES -->
+  <!-- ========================================================================= -->
+  <!-- Row 1: Steps 1 -> 2 -> 3 -> 4 -->
+  <path d="M 320 230 L 370 230" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path d="M 640 230 L 690 230" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path d="M 960 230 L 1010 230" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+  <!-- Row 1 to Row 2: Step 4 -> Step 5 (Smooth rounded connector) -->
+  <path d="M 1180 340 L 1180 530 L 1110 530" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Row 2: Steps 5 -> 6 -> 7 -> 8 -->
+  <path d="M 770 530 L 710 530" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <path d="M 440 530 L 380 530" stroke="#10b981" stroke-width="3" marker-end="url(#arrowEmerald)"/>
+  <path d="M 235 620 L 235 780 L 290 780" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 1: INGESTA CIUDADANA -->
+  <!-- ========================================================================= -->
+  <g transform="translate(60, 140)" filter="url(#cardShadow)">
+    <rect width="260" height="180" rx="20" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="260" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">1</text>
+    <text x="58" y="38" font-size="14" font-weight="700" fill="#ffffff">Ingesta Comunitaria</text>
+
+    <text x="20" y="75" font-size="12" font-weight="600" fill="#e2e8f0">• Reporte 1-Tap (GPS + Hora)</text>
+    <text x="32" y="95" font-size="11" fill="#94a3b8">Corte, Parpadeo o Retorno</text>
+    <text x="20" y="120" font-size="12" font-weight="600" fill="#e2e8f0">• Huella Digital Anónima</text>
+    <text x="32" y="140" font-size="11" fill="#94a3b8">SHA-256 (Anti-PII / Privacidad)</text>
+
+    <rect x="20" y="150" width="220" height="18" rx="9" fill="rgba(255,255,255,0.05)"/>
+    <text x="130" y="163" font-size="9" font-weight="700" fill="#06b6d4" text-anchor="middle">NEXT.JS 15 ROUTE HANDLER</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 2: GEO-CRUCE POSTGIS / HAVERSINE -->
+  <!-- ========================================================================= -->
+  <g transform="translate(380, 140)" filter="url(#cardShadow)">
+    <rect width="260" height="180" rx="20" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="260" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">2</text>
+    <text x="58" y="38" font-size="14" font-weight="700" fill="#ffffff">Geo-Cruce Espacial</text>
+
+    <text x="20" y="75" font-size="12" font-weight="600" fill="#e2e8f0">• 22 Geocercas Circulares</text>
+    <text x="32" y="95" font-size="11" fill="#94a3b8">8 Parroquias de Jiménez</text>
+    <text x="20" y="120" font-size="12" font-weight="600" fill="#e2e8f0">• ST_Contains / Haversine</text>
+    <text x="32" y="140" font-size="11" fill="#94a3b8">Asignación automática a sector</text>
+
+    <rect x="20" y="150" width="220" height="18" rx="9" fill="rgba(255,255,255,0.05)"/>
+    <text x="130" y="163" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle">POSTGIS + SPATIAL GIST INDEX</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 3: ANTIFRAUDE Y RATE LIMITING -->
+  <!-- ========================================================================= -->
+  <g transform="translate(700, 140)" filter="url(#cardShadow)">
+    <rect width="260" height="180" rx="20" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="260" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">3</text>
+    <text x="58" y="38" font-size="14" font-weight="700" fill="#ffffff">Antifraude &amp; Filtro</text>
+
+    <text x="20" y="75" font-size="12" font-weight="600" fill="#e2e8f0">• Rate Limiting Estricto</text>
+    <text x="32" y="95" font-size="11" fill="#94a3b8">Máx 1 reporte / 10 min por hash</text>
+    <text x="20" y="120" font-size="12" font-weight="600" fill="#e2e8f0">• Bounding Box Check</text>
+    <text x="32" y="140" font-size="11" fill="#94a3b8">Descarta fuera de Quíbor</text>
+
+    <rect x="20" y="150" width="220" height="18" rx="9" fill="rgba(255,255,255,0.05)"/>
+    <text x="130" y="163" font-size="9" font-weight="700" fill="#06b6d4" text-anchor="middle">EDGE MIDDLEWARE SECURITY</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 4: CAPA 1 - MOTOR ESTADÍSTICO DETERMINISTA -->
+  <!-- ========================================================================= -->
+  <g transform="translate(1020, 140)" filter="url(#cardShadow)">
+    <rect width="320" height="200" rx="20" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.25)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">4</text>
+    <text x="58" y="38" font-size="14" font-weight="800" fill="#38bdf8">Capa 1: Motor Estadístico</text>
+
+    <text x="20" y="72" font-size="11" font-weight="700" fill="#f8fafc">Fórmula Ponderada Determinista:</text>
+    <rect x="20" y="80" width="280" height="28" rx="6" fill="#090f1d" stroke="rgba(255,255,255,0.1)"/>
+    <text x="160" y="98" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="middle">Score = 0.35·Hist + 0.30·EWMA + 0.15·Vec + 0.20·Prop</text>
+
+    <text x="20" y="130" font-size="11" fill="#cbd5e1">• EWMA 14 Días (α=0.25) • Horizonte 3 Horas</text>
+    <text x="20" y="150" font-size="11" fill="#cbd5e1">• Corre localmente: 0ms latencia, $0 costo</text>
+
+    <rect x="20" y="165" width="280" height="20" rx="10" fill="rgba(6,182,212,0.15)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="160" y="179" font-size="10" font-weight="800" fill="#38bdf8" text-anchor="middle">SUPABASE CRON (CADA 15 MIN)</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 5: CAPA 2 - RAZONAMIENTO IA (PHI-4-MINI) -->
+  <!-- ========================================================================= -->
+  <g transform="translate(770, 430)" filter="url(#cardShadow)">
+    <rect width="330" height="200" rx="20" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="0" y="0" width="330" height="6" rx="3" fill="url(#amberGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#fbbf24" text-anchor="middle">5</text>
+    <text x="58" y="38" font-size="14" font-weight="800" fill="#fbbf24">Capa 2: Razonamiento IA</text>
+
+    <text x="20" y="70" font-size="12" font-weight="600" fill="#e2e8f0">• Phi-4-mini vía OpenRouter</text>
+    <text x="32" y="88" font-size="11" fill="#94a3b8">Ajustador contextual (eventos, ráfagas)</text>
+
+    <rect x="20" y="100" width="290" height="52" rx="8" fill="#191308" stroke="rgba(245,158,11,0.3)"/>
+    <text x="30" y="118" font-size="10" font-weight="800" fill="#f59e0b">SALVAGUARDAS OBLIGATORIAS:</text>
+    <text x="30" y="133" font-size="10" fill="#fed7aa">• Clamp estricto: Ajuste máx ±0.15</text>
+    <text x="30" y="146" font-size="10" fill="#fed7aa">• Timeout: 4s con fallback automático a Capa 1</text>
+
+    <rect x="20" y="165" width="290" height="20" rx="10" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1"/>
+    <text x="165" y="179" font-size="10" font-weight="800" fill="#fbbf24" text-anchor="middle">INFERENCIA PROMPT JSON ESTRUCTURADO</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 6: PERSISTENCIA Y REGISTRO -->
+  <!-- ========================================================================= -->
+  <g transform="translate(440, 430)" filter="url(#cardShadow)">
+    <rect width="260" height="180" rx="20" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="260" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">6</text>
+    <text x="58" y="38" font-size="14" font-weight="700" fill="#ffffff">Persistencia DB</text>
+
+    <text x="20" y="75" font-size="12" font-weight="600" fill="#e2e8f0">• Tabla `predicciones`</text>
+    <text x="32" y="95" font-size="11" fill="#94a3b8">Prob. final, método, justificación</text>
+    <text x="20" y="120" font-size="12" font-weight="600" fill="#e2e8f0">• Curva Horaria 3h (JSONB)</text>
+    <text x="32" y="140" font-size="11" fill="#94a3b8">Ventana estimada inicio/fin</text>
+
+    <rect x="20" y="150" width="220" height="18" rx="9" fill="rgba(255,255,255,0.05)"/>
+    <text x="130" y="163" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle">SUPABASE POSTGRESQL</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 7: NOTIFICACIONES PUSH (3 HORAS ANTES) -->
+  <!-- ========================================================================= -->
+  <g transform="translate(100, 430)" filter="url(#cardShadow)">
+    <rect width="270" height="190" rx="20" fill="url(#cardGrad)" stroke="#10b981" stroke-width="2"/>
+    <rect x="0" y="0" width="270" height="6" rx="3" fill="url(#emeraldGrad)"/>
+
+    <rect x="20" y="20" width="28" height="28" rx="8" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="1.5"/>
+    <text x="34" y="38" font-size="13" font-weight="800" fill="#34d399" text-anchor="middle">7</text>
+    <text x="58" y="38" font-size="14" font-weight="800" fill="#34d399">Web Push VAPID</text>
+
+    <text x="20" y="72" font-size="11" font-weight="700" fill="#ffffff">Condición de Disparo:</text>
+    <rect x="20" y="80" width="230" height="24" rx="6" fill="#042115" stroke="rgba(16,185,129,0.4)"/>
+    <text x="135" y="96" font-size="10" font-weight="800" fill="#34d399" text-anchor="middle">Probabilidad &gt; 75% &amp; Tiempo ≤ 3h</text>
+
+    <text x="20" y="125" font-size="11" fill="#cbd5e1">• Alerta proactiva comunitaria</text>
+    <text x="20" y="142" font-size="11" fill="#cbd5e1">• Carga, agua y refrigeración</text>
+
+    <rect x="20" y="155" width="230" height="20" rx="10" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1"/>
+    <text x="135" y="169" font-size="10" font-weight="800" fill="#34d399" text-anchor="middle">VAPID STANDARD PUSH API</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- STEP 8: RENDERIZADO MAPA PWA Y GRAFICAS -->
+  <!-- ========================================================================= -->
+  <g transform="translate(300, 670)" filter="url(#cardShadow)">
+    <rect width="780" height="220" rx="20" fill="url(#highlightGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="780" height="6" rx="3" fill="url(#cyanGrad)"/>
+
+    <rect x="24" y="20" width="28" height="28" rx="8" fill="rgba(6,182,212,0.2)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="38" y="38" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">8</text>
+    <text x="62" y="38" font-size="16" font-weight="800" fill="#ffffff">Renderizado en Cliente PWA (Next.js 15 + Leaflet + Recharts)</text>
+
+    <g transform="translate(24, 65)">
+      <rect width="230" height="135" rx="12" fill="#080e1c" stroke="rgba(255,255,255,0.08)"/>
+      <text x="15" y="24" font-size="11" font-weight="800" fill="#94a3b8">PALETA DE RIESGO 4-ESTADOS:</text>
+
+      <circle cx="25" cy="46" r="6" fill="#ef4444"/>
+      <text x="38" y="50" font-size="10" font-weight="700" fill="#f87171">Corte Confirmado (≥5 reportes)</text>
+
+      <circle cx="25" cy="70" r="6" fill="#f97316"/>
+      <text x="38" y="74" font-size="10" font-weight="700" fill="#fb923c">Riesgo Alto (Prob ≥ 75%)</text>
+
+      <circle cx="25" cy="94" r="6" fill="#eab308"/>
+      <text x="38" y="98" font-size="10" font-weight="700" fill="#fde047">Riesgo Moderado (40%-74%)</text>
+
+      <circle cx="25" cy="118" r="6" fill="#22c55e"/>
+      <text x="38" y="122" font-size="10" font-weight="700" fill="#4ade80">Estable (Prob &lt; 40%)</text>
+    </g>
+
+    <g transform="translate(270, 65)">
+      <rect width="230" height="135" rx="12" fill="#080e1c" stroke="rgba(255,255,255,0.08)"/>
+      <text x="15" y="24" font-size="11" font-weight="800" fill="#94a3b8">UI INTERACTIVA MOBILE-FIRST:</text>
+      <text x="15" y="50" font-size="11" fill="#e2e8f0">• Geocercas Circulares 22 Zonas</text>
+      <text x="15" y="74" font-size="11" fill="#e2e8f0">• Curva Horaria 3h en Recharts</text>
+      <text x="15" y="98" font-size="11" fill="#e2e8f0">• Indicador Confianza Modelo</text>
+      <text x="15" y="122" font-size="11" fill="#e2e8f0">• Panel Calibración (/admin)</text>
+    </g>
+
+    <g transform="translate(516, 65)">
+      <rect width="240" height="135" rx="12" fill="#080e1c" stroke="rgba(255,255,255,0.08)"/>
+      <text x="15" y="24" font-size="11" font-weight="800" fill="#94a3b8">ESTRATEGIA PWA OFFLINE:</text>
+      <text x="15" y="50" font-size="11" fill="#a7f3d0">• Workbox Service Worker</text>
+      <text x="15" y="74" font-size="11" fill="#a7f3d0">• Caché Tiles OSM (30 días)</text>
+      <text x="15" y="98" font-size="11" fill="#a7f3d0">• BackgroundSync Reportes</text>
+      <text x="15" y="122" font-size="11" fill="#a7f3d0">• Instalable en Android e iOS</text>
+    </g>
+  </g>
+
+  <!-- Footer Tag -->
+  <text x="700" y="925" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">
+    Sistema de Monitoreo Eléctrico • Municipio Jiménez (Quíbor, Lara) • Arquitectura Híbrida v2.0
+  </text>
+</svg>

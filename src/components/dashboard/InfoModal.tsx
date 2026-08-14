@@ -1,0 +1,93 @@
+"use client";
+
+import React from "react";
+import { X, Sparkles, ShieldCheck, Brain, Server, Bell, Zap } from "lucide-react";
+
+interface InfoModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[1300] flex items-center justify-center p-3 bg-black/75 backdrop-blur-md animate-fade-in">
+      <div className="bg-slate-900 border border-white/10 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl text-white relative max-h-[90vh] overflow-y-auto">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white transition-colors"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold tracking-tight">
+              Arquitectura Híbrida v2.0
+            </h2>
+            <p className="text-xs text-slate-400">
+              Sistema de anticipación de cortes a 3 horas — Municipio Jiménez
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3.5 text-xs text-slate-300">
+          {/* Capa 1 */}
+          <div className="glass-card rounded-2xl p-3.5 border border-white/10 space-y-1.5 bg-slate-800/60">
+            <div className="flex items-center gap-2 text-cyan-400 font-bold">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Capa 1: Motor Estadístico Determinista</span>
+            </div>
+            <p className="leading-relaxed">
+              Calcula en tiempo real la probabilidad histórica por franja horaria, tendencia EWMA (últimos 14 días), reportes comunitarios y señales de sectores vecinos. Corre localmente con latencia cero.
+            </p>
+          </div>
+
+          {/* Capa 2 */}
+          <div className="glass-card rounded-2xl p-3.5 border border-white/10 space-y-1.5 bg-slate-800/60">
+            <div className="flex items-center gap-2 text-amber-400 font-bold">
+              <Brain className="w-4 h-4" />
+              <span>Capa 2: Razonamiento IA (Phi-4-mini)</span>
+            </div>
+            <p className="leading-relaxed">
+              Recibe el número ya calculado y evalúa contexto no estructurado (eventos extraordinarios o ráfagas repentinas). Cuenta con salvaguardas estrictas: clamp de ±0.15 y timeout de 4s.
+            </p>
+          </div>
+
+          {/* Web Push */}
+          <div className="glass-card rounded-2xl p-3.5 border border-white/10 space-y-1.5 bg-slate-800/60">
+            <div className="flex items-center gap-2 text-emerald-400 font-bold">
+              <Bell className="w-4 h-4" />
+              <span>Notificaciones Push Web Proactivas</span>
+            </div>
+            <p className="leading-relaxed">
+              Si la probabilidad supera el 75% dentro de la ventana de 3 horas, el sistema envía alertas automáticas a los ciudadanos suscritos para que tomen previsiones (agua, refrigeración, carga de dispositivos).
+            </p>
+          </div>
+
+          {/* Offline Sync */}
+          <div className="glass-card rounded-2xl p-3.5 border border-white/10 space-y-1.5 bg-slate-800/60">
+            <div className="flex items-center gap-2 text-purple-400 font-bold">
+              <Server className="w-4 h-4" />
+              <span>PWA Offline & Background Sync</span>
+            </div>
+            <p className="leading-relaxed">
+              Si el usuario pierde conectividad durante un corte, el reporte queda guardado localmente y se transmite automáticamente apenas se restablece la señal.
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={onClose}
+          className="w-full mt-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs text-slate-200 border border-white/10 transition-colors"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  );
+};

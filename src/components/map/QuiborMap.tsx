@@ -13,11 +13,11 @@ interface QuiborMapProps {
 }
 
 // Controlador para recentrar el mapa suavemente
-const MapController: React.FC<{ center: [number, number] }> = ({ center }) => {
+const MapController: React.FC<{ center: [number, number]; zoom?: number }> = ({ center, zoom }) => {
   const map = useMap();
   useEffect(() => {
-    map.setView(center, map.getZoom(), { animate: true });
-  }, [center, map]);
+    map.flyTo(center, zoom || map.getZoom(), { duration: 0.8 });
+  }, [center, zoom, map]);
   return null;
 };
 
@@ -27,8 +27,13 @@ export const QuiborMap: React.FC<QuiborMapProps> = ({
   selectedSectorId,
   onSelectSector,
 }) => {
+  const selectedSector = sectors.find((s) => s.properties.id === selectedSectorId);
+  const activeCenter: [number, number] = selectedSector
+    ? selectedSector.properties.center
+    : QUIBOR_CENTER;
+
   return (
-    <div className="relative w-full h-full min-h-[100vh]">
+    <div className="relative w-full h-full min-h-[100dvh]">
       <MapContainer
         center={QUIBOR_CENTER}
         zoom={12}
@@ -38,7 +43,7 @@ export const QuiborMap: React.FC<QuiborMapProps> = ({
         className="w-full h-full z-0"
         zoomControl={false}
       >
-        <MapController center={QUIBOR_CENTER} />
+        <MapController center={activeCenter} zoom={selectedSector ? 14 : 12} />
 
         {/* Capa de Mapa Base (OpenStreetMap con filtro dark vía CSS) */}
         <TileLayer

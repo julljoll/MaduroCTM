@@ -13,10 +13,11 @@ export async function POST(request: Request) {
     pred.nivelRiesgo = "high";
 
     const res = await evaluarNotificaciones(pred);
+    const totalEnviadas = res.enviadasWebPush + res.enviadasTelegram;
 
     return NextResponse.json({
       success: true,
-      message: `Evaluación push ejecutada. Notificaciones enviadas: ${res.enviadas}`,
+      message: `Evaluación push ejecutada. Notificaciones enviadas: ${totalEnviadas} (WebPush: ${res.enviadasWebPush}, Telegram: ${res.enviadasTelegram})`,
       details: res,
     });
   } catch (error: any) {

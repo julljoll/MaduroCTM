@@ -63,6 +63,8 @@ export interface ReportPayload {
   tipo: ReportType;
   descripcion?: string;
   device_hash: string;
+  maps_url?: string;
+  metodo_ubicacion?: 'gps_auto' | 'maps_url' | 'manual';
   telegram_chat_id?: number | string;
   telefono_contacto?: string;
   fuente_reporte?: 'pwa_web' | 'telegram_bot';

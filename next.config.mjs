@@ -44,6 +44,23 @@ const withPWA = withPWAInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "geolocation=(self *)",
+          },
+          {
+            key: "Feature-Policy",
+            value: "geolocation *",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default withPWA(nextConfig);

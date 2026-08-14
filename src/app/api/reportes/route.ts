@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { MockDB } from "@/lib/db/mock-db";
 import { findSectorByCoords, QUIBOR_BOUNDING_BOX } from "@/lib/data/quibor-sectors";
 import { evaluarNotificaciones } from "@/lib/notifications/push-service";
+import { parseMapsUrlOrCoords } from "@/lib/utils/parse-maps-url";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -18,7 +19,17 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { lat, lng, tipo, descripcion, device_hash } = body;
+    let { lat, lng, tipo, descripcion, device_hash, maps_url, metodo_ubicacion } = body;
+
+    // Si viene maps_url y no vienen coordenadas o queremos validar la URL
+    if (maps_url && (!lat || !lng)) {
+      const parsed = parseMapsUrlOrCoords(maps_url);
+      if (parsed) {
+        lat = parsed.lat;
+        lng = parsed.lng;
+        metodo_ubicacion = "maps_url";
+      }
+    }
 
     // Validación 1: Campos obligatorios
     if (!lat || !lng || !tipo || !device_hash) {
@@ -75,6 +86,8 @@ export async function POST(request: Request) {
       tipo,
       descripcion,
       device_hash,
+      maps_url,
+      metodo_ubicacion: metodo_ubicacion || (maps_url ? "maps_url" : "gps_auto"),
     });
 
     // Recalcular predicción para el sector afectado

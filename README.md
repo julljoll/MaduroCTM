@@ -165,7 +165,6 @@ npm run push
 ## 📖 6. Documentación Adicional
 
 - [Documento Canónico de Arquitectura (docs/CANONICAL_ARCHITECTURE.md)](docs/CANONICAL_ARCHITECTURE.md)
-- [Especificación Técnica PWA (pwa_stack_monitoreo_electrico.md)](pwa_stack_monitoreo_electrico.md)
 
 ---
 

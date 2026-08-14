@@ -7,8 +7,11 @@ export const metadata: Metadata = {
     "Sistema comunitario de predicción anticipada de cortes eléctricos para el Municipio Jiménez (Quíbor, Lara) con motor híbrido estadístico e IA.",
   manifest: "/manifest.json",
   icons: {
-    icon: "/icons/icon-192x192.svg",
-    apple: "/icons/icon-192x192.svg",
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-192x192.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icons/icon-192x192.png",
   },
   appleWebApp: {
     capable: true,

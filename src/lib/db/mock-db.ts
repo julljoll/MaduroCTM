@@ -1,5 +1,5 @@
 import { QUIBOR_SECTORS } from "../data/quibor-sectors";
-import { PredictionResult, ReportPayload, PushSubscriptionRecord } from "../types";
+import { PredictionResult, ReportPayload, PushSubscriptionRecord, TelegramSubscriptionRecord } from "../types";
 import { calcularProbabilidadBase, calcularEWMA, generarBloquesHorarios, determinarNivelRiesgo } from "../prediction/statistical-engine";
 import { ajustarPrediccionConIA } from "../prediction/ai-reasoning-engine";
 
@@ -13,6 +13,7 @@ let mockReports: Array<ReportPayload & { id: string; sector_id: string; creado_e
     tipo: "parpadeo",
     descripcion: "Bajón fuerte de voltaje hace 10 min",
     device_hash: "mock-hash-1",
+    fuente_reporte: "pwa_web",
     creado_en: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
   },
   {
@@ -23,6 +24,7 @@ let mockReports: Array<ReportPayload & { id: string; sector_id: string; creado_e
     tipo: "parpadeo",
     descripcion: "Luz titilando en la calle principal",
     device_hash: "mock-hash-2",
+    fuente_reporte: "pwa_web",
     creado_en: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
   },
   {
@@ -33,12 +35,15 @@ let mockReports: Array<ReportPayload & { id: string; sector_id: string; creado_e
     tipo: "corte_inicio",
     descripcion: "Corte total en la Plaza Bolívar",
     device_hash: "mock-hash-3",
+    fuente_reporte: "pwa_web",
     creado_en: new Date(Date.now() - 25 * 60 * 1000).toISOString(),
   },
 ];
 
 let mockPushSubscriptions: PushSubscriptionRecord[] = [];
+let mockTelegramSubscriptions: TelegramSubscriptionRecord[] = [];
 let mockRateLimitMap: Map<string, number> = new Map(); // device_hash -> timestamp ms
+let mockUserPhoneMap: Map<string | number, string> = new Map(); // chatId -> phone
 
 export const MockDB = {
   getSectors() {
@@ -95,6 +100,74 @@ export const MockDB = {
 
   getSubscriptionsForSector(sectorId: string) {
     return mockPushSubscriptions.filter((s) => s.sector_id === sectorId);
+  },
+
+  // Gestión de Telegram
+  addTelegramSubscription(sub: {
+    chat_id: number | string;
+    sector_id: string;
+    username?: string;
+    first_name?: string;
+    phone_number?: string;
+  }): TelegramSubscriptionRecord {
+    const existing = mockTelegramSubscriptions.find(
+      (s) => String(s.chat_id) === String(sub.chat_id) && s.sector_id === sub.sector_id
+    );
+
+    const savedPhone = sub.phone_number || mockUserPhoneMap.get(sub.chat_id);
+
+    if (existing) {
+      existing.activo = true;
+      if (savedPhone) existing.phone_number = savedPhone;
+      return existing;
+    }
+
+    const newSub: TelegramSubscriptionRecord = {
+      id: `tg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      chat_id: sub.chat_id,
+      sector_id: sub.sector_id,
+      username: sub.username,
+      first_name: sub.first_name,
+      phone_number: savedPhone,
+      activo: true,
+      creado_en: new Date().toISOString(),
+    };
+    mockTelegramSubscriptions.push(newSub);
+    return newSub;
+  },
+
+  removeTelegramSubscription(chatId: number | string, sectorId?: string): boolean {
+    if (sectorId) {
+      mockTelegramSubscriptions = mockTelegramSubscriptions.filter(
+        (s) => !(String(s.chat_id) === String(chatId) && s.sector_id === sectorId)
+      );
+    } else {
+      mockTelegramSubscriptions = mockTelegramSubscriptions.filter(
+        (s) => String(s.chat_id) !== String(chatId)
+      );
+    }
+    return true;
+  },
+
+  getTelegramSubscriptionsForSector(sectorId: string): TelegramSubscriptionRecord[] {
+    return mockTelegramSubscriptions.filter((s) => s.sector_id === sectorId && s.activo);
+  },
+
+  getUserTelegramSubscriptions(chatId: number | string): TelegramSubscriptionRecord[] {
+    return mockTelegramSubscriptions.filter((s) => String(s.chat_id) === String(chatId) && s.activo);
+  },
+
+  saveUserPhone(chatId: number | string, phone: string) {
+    mockUserPhoneMap.set(chatId, phone);
+    mockTelegramSubscriptions
+      .filter((s) => String(s.chat_id) === String(chatId))
+      .forEach((s) => {
+        s.phone_number = phone;
+      });
+  },
+
+  getUserPhone(chatId: number | string): string | undefined {
+    return mockUserPhoneMap.get(chatId);
   },
 
   async computeSectorPrediction(sectorId: string): Promise<PredictionResult> {

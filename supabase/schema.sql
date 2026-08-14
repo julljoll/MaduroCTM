@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS reportes (
   tipo TEXT CHECK (tipo IN ('corte_inicio', 'corte_fin', 'parpadeo')) NOT NULL,
   descripcion TEXT,
   device_hash TEXT NOT NULL, -- huella anónima del dispositivo
+  telegram_chat_id BIGINT,   -- ID de chat si el reporte vino de Telegram
+  telefono_contacto TEXT,   -- Teléfono voluntario compartido por el usuario
+  fuente TEXT CHECK (fuente IN ('pwa_web', 'telegram_bot')) DEFAULT 'pwa_web',
   creado_en TIMESTAMPTZ DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_reportes_sector_tiempo ON reportes (sector_id, creado_en DESC);
@@ -74,7 +77,22 @@ CREATE TABLE IF NOT EXISTS suscripciones_push (
 );
 CREATE INDEX IF NOT EXISTS idx_push_sector ON suscripciones_push (sector_id);
 
--- 7. Función de cruce geoespacial automático para nuevos reportes
+-- 7. Suscripciones Telegram Bot
+CREATE TABLE IF NOT EXISTS suscripciones_telegram (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  chat_id BIGINT NOT NULL,
+  sector_id UUID REFERENCES sectores_quibor(id) ON DELETE CASCADE,
+  username TEXT,
+  first_name TEXT,
+  phone_number TEXT,
+  activo BOOLEAN DEFAULT true,
+  creado_en TIMESTAMPTZ DEFAULT now(),
+  CONSTRAINT uq_telegram_chat_sector UNIQUE (chat_id, sector_id)
+);
+CREATE INDEX IF NOT EXISTS idx_telegram_chat ON suscripciones_telegram (chat_id);
+CREATE INDEX IF NOT EXISTS idx_telegram_sector ON suscripciones_telegram (sector_id);
+
+-- 8. Función de cruce geoespacial automático para nuevos reportes
 CREATE OR REPLACE FUNCTION asignar_sector_a_reporte()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -93,9 +111,10 @@ BEFORE INSERT ON reportes
 FOR EACH ROW
 EXECUTE FUNCTION asignar_sector_a_reporte();
 
--- 8. Row Level Security (RLS)
+-- 9. Row Level Security (RLS)
 ALTER TABLE reportes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE suscripciones_push ENABLE ROW LEVEL SECURITY;
+ALTER TABLE suscripciones_telegram ENABLE ROW LEVEL SECURITY;
 ALTER TABLE predicciones ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sectores_quibor ENABLE ROW LEVEL SECURITY;
 
@@ -103,7 +122,8 @@ ALTER TABLE sectores_quibor ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Lectura pública de sectores" ON sectores_quibor FOR SELECT USING (true);
 CREATE POLICY "Lectura pública de predicciones" ON predicciones FOR SELECT USING (true);
 
--- Inserción anónima para reportes y suscripciones push
+-- Inserción anónima para reportes y suscripciones
 CREATE POLICY "Permitir inserción de reportes" ON reportes FOR INSERT WITH CHECK (true);
 CREATE POLICY "Permitir suscripción push" ON suscripciones_push FOR INSERT WITH CHECK (true);
 CREATE POLICY "Permitir desuscripción push" ON suscripciones_push FOR DELETE USING (true);
+CREATE POLICY "Permitir suscripción telegram" ON suscripciones_telegram FOR ALL USING (true);

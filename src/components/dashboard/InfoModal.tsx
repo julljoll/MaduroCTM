@@ -79,6 +79,27 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
               Si el usuario pierde conectividad durante un corte, el reporte queda guardado localmente y se transmite automáticamente apenas se restablece la señal.
             </p>
           </div>
+
+          {/* Telegram Bot */}
+          <div className="glass-card rounded-2xl p-3.5 border border-sky-500/20 space-y-1.5 bg-sky-950/30">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sky-400 font-bold">
+                <Zap className="w-4 h-4" />
+                <span>Bot y Canal de Telegram Comunitario</span>
+              </div>
+              <a
+                href="https://t.me/luzquibor_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-bold text-sky-300 underline hover:text-white"
+              >
+                Abrir @luzquibor_bot ↗
+              </a>
+            </div>
+            <p className="leading-relaxed">
+              Permite reportar fallas en 1 toque, compartir ubicación GPS, recibir alertas automáticas 3h antes y asociar número de contacto voluntario verificado.
+            </p>
+          </div>
         </div>
 
         <button

@@ -63,6 +63,9 @@ export interface ReportPayload {
   tipo: ReportType;
   descripcion?: string;
   device_hash: string;
+  telegram_chat_id?: number | string;
+  telefono_contacto?: string;
+  fuente_reporte?: 'pwa_web' | 'telegram_bot';
 }
 
 export interface PushSubscriptionRecord {
@@ -72,4 +75,84 @@ export interface PushSubscriptionRecord {
   auth_key: string;
   p256dh_key: string;
   creado_en: string;
+}
+
+export interface TelegramSubscriptionRecord {
+  id: string;
+  chat_id: number | string;
+  username?: string;
+  first_name?: string;
+  phone_number?: string;
+  sector_id: string;
+  activo: boolean;
+  creado_en: string;
+}
+
+export interface TelegramInlineKeyboardButton {
+  text: string;
+  callback_data?: string;
+  url?: string;
+}
+
+export interface TelegramInlineKeyboardMarkup {
+  inline_keyboard: TelegramInlineKeyboardButton[][];
+}
+
+export interface TelegramReplyKeyboardMarkup {
+  keyboard: { text: string; request_contact?: boolean; request_location?: boolean }[][];
+  resize_keyboard?: boolean;
+  one_time_keyboard?: boolean;
+}
+
+export interface TelegramSendMessageOptions {
+  parse_mode?: 'Markdown' | 'HTML' | 'MarkdownV2';
+  reply_markup?: TelegramInlineKeyboardMarkup | TelegramReplyKeyboardMarkup | { remove_keyboard: boolean };
+}
+
+export interface TelegramUpdate {
+  update_id: number;
+  message?: {
+    message_id: number;
+    from?: {
+      id: number;
+      is_bot: boolean;
+      first_name: string;
+      last_name?: string;
+      username?: string;
+    };
+    chat: {
+      id: number | string;
+      first_name?: string;
+      username?: string;
+      type: string;
+      title?: string;
+    };
+    date: number;
+    text?: string;
+    location?: {
+      latitude: number;
+      longitude: number;
+    };
+    contact?: {
+      phone_number: string;
+      first_name: string;
+      last_name?: string;
+      user_id?: number;
+    };
+  };
+  callback_query?: {
+    id: string;
+    from: {
+      id: number;
+      first_name: string;
+      username?: string;
+    };
+    message?: {
+      message_id: number;
+      chat: {
+        id: number | string;
+      };
+    };
+    data?: string;
+  };
 }

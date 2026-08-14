@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Zap, Wifi, WifiOff, PlusCircle, Sparkles, ShieldCheck } from "lucide-react";
+import { Zap, Wifi, WifiOff, PlusCircle, Sparkles, Send } from "lucide-react";
 
 interface HeaderProps {
   onOpenReport: () => void;
@@ -61,6 +61,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenReport, onOpenInfo }) => {
             {isOnline ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
             <span className="hidden xs:inline">{isOnline ? "En vivo" : "Offline"}</span>
           </div>
+
+          {/* Telegram Bot Link */}
+          <a
+            href="https://t.me/luzquibor_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 rounded-xl text-sky-400 hover:text-white glass-button hidden sm:flex items-center gap-1 text-xs border border-sky-500/20 bg-sky-500/10 hover:bg-sky-500/20 transition-all"
+            title="Abrir Bot de Telegram (@luzquibor_bot)"
+          >
+            <Send className="w-3.5 h-3.5" />
+            <span>Bot Telegram</span>
+          </a>
 
           {/* Quick Info Modal Trigger */}
           <button

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "push": "powershell -ExecutionPolicy Bypass -File scripts/sync_and_push.ps1",
+    "sync": "powershell -ExecutionPolicy Bypass -File scripts/sync_and_push.ps1"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",
